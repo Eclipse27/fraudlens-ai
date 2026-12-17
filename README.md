@@ -10,6 +10,48 @@
 
 ---
 
+<div align="center">
+
+**An investigator's assistant for health-insurance fraud: it checks whether a claim's patient, hospital, visit, prescription and bill actually line up, then scores the risk with ML.**
+
+![React](https://img.shields.io/badge/React-TypeScript%20%2B%20Vite-61DAFB?logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688?logo=fastapi&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-claim%20model-EB5424)
+![AWS](https://img.shields.io/badge/AWS-Lambda%20%7C%20DynamoDB%20%7C%20S3-FF9900?logo=amazonaws&logoColor=white)
+![Data](https://img.shields.io/badge/data-100%25%20synthetic-blueviolet)
+
+<img src="docs/screenshots/verification.webp" width="820" alt="Claim authenticity and provenance audit report">
+
+| 300 | 3 | 600 | 550 | 3 |
+|:---:|:---:|:---:|:---:|:---:|
+| synthetic patients | demo hospitals | encounters | claims | ML models |
+
+</div>
+
+### At a glance
+
+| Model | Type | Key test metrics |
+|---|---|---|
+| Claim fraud | Regularized XGBoost, 41 features | F1 0.686 · PR-AUC 0.751 · Recall 0.833 |
+| Provider fraud | Logistic Regression, 31 features | PR-AUC 0.756 · F1 0.540 · Recall 0.901 |
+| CMS utilization | Isolation Forest (unsupervised) | 635,353 records · 6,309 anomalies (0.99%) |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/dashboard.webp" alt="Dashboard"><br><sub><b>Dashboard</b>: claims verified vs. flagged for review</sub></td>
+<td width="50%"><img src="docs/screenshots/patient.webp" alt="Patient record"><br><sub><b>Cross-hospital patient record</b>: one identity, every claim and visit</sub></td>
+</tr>
+<tr>
+<td colspan="2" align="center"><img src="docs/screenshots/models.webp" width="70%" alt="Model intelligence"><br><sub><b>Model intelligence</b>: what each model is and how well it tested</sub></td>
+</tr>
+</table>
+
+> **Quick start (local, no AWS needed):** `pip install -r backend/requirements.txt && cd backend && uvicorn main:app --port 8000`, then `cd frontend && npm install && npm run dev` and open http://localhost:5173. The backend falls back to `data/synthetic_database.json` when DynamoDB isn't configured.
+>
+> All patients, claims and bills are **synthetic**. Flags are investigative aids, not proof of fraud.
+
+---
+
 ## Table of Contents
 1. [Project Overview](#1-project-overview)
 2. [Problem Statement and Proposed Solution](#2-problem-statement-and-proposed-solution)
@@ -901,3 +943,10 @@ aws elasticbeanstalk wait environment-updated --environment-name FraudLens-prod 
 ---
 *End of Master Technical Review Specification — FraudLens AI (2026)*
 
+---
+
+<div align="center">
+
+Built by **Rajat Pandey** · [Case study](https://portfolio-xi-liart-19.vercel.app/projects/fraudlens) · [Portfolio](https://portfolio-xi-liart-19.vercel.app)
+
+</div>
