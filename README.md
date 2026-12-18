@@ -947,6 +947,6 @@ aws elasticbeanstalk wait environment-updated --environment-name FraudLens-prod 
 
 <div align="center">
 
-Built by **Rajat Pandey** · [Case study](https://portfolio-xi-liart-19.vercel.app/projects/fraudlens) · [Portfolio](https://portfolio-xi-liart-19.vercel.app)
+Built by **Rajat Pandey** · [Case study](https://rajatpandey27.vercel.app/projects/fraudlens) · [Portfolio](https://rajatpandey27.vercel.app)
 
 </div>
